@@ -25,7 +25,9 @@ stages:
           - curl -fsSL https://pkg.noctalia.dev/deb/nickh-archive-keyring.deb -o /tmp/nickh-archive-keyring.deb
           - dpkg -i /tmp/nickh-archive-keyring.deb
           - rm -f /tmp/nickh-archive-keyring.deb
-          - curl -fsSL https://pkg.noctalia.dev/deb/noctalia-trixie.sources -o /etc/apt/sources.list.d/noctalia-trixie.sources
+          - curl -fsSL https://pkg.noctalia.dev/deb/noctalia-unstable.sources -o /etc/apt/sources.list.d/noctalia-unstable.sources
+          - 'echo "deb http://deb.debian.org/debian sid main" > /etc/apt/sources.list.d/sid-fallback.list'
+          - 'printf "Package: *\nPin: origin deb.debian.org\nPin-Priority: 100\n" > /etc/apt/preferences.d/99-sid-fallback'
           - apt-get update
 
       - name: install-labwc-noctalia
@@ -46,6 +48,7 @@ stages:
       - name: cleanup
         type: shell
         commands:
+          - rm -f /etc/apt/sources.list.d/sid-fallback.list /etc/apt/preferences.d/99-sid-fallback
           - apt-get autoremove -y
           - apt-get clean
           - lpkg --lock
