@@ -25,7 +25,7 @@ stages:
           - curl -fsSL https://pkg.noctalia.dev/deb/nickh-archive-keyring.deb -o /tmp/nickh-archive-keyring.deb
           - dpkg -i /tmp/nickh-archive-keyring.deb
           - rm -f /tmp/nickh-archive-keyring.deb
-          - curl -fsSL https://pkg.noctalia.dev/deb/noctalia-unstable.sources -o /etc/apt/sources.list.d/noctalia-unstable.sources
+          - curl -fsSL https://pkg.noctalia.dev/deb/noctalia-trixie.sources -o /etc/apt/sources.list.d/noctalia-trixie.sources
           - apt-get update
 
       - name: install-labwc-noctalia
