@@ -1,0 +1,46 @@
+name: vanilla-noctalia
+id: vanilla-noctalia
+vibversion: 1.1.0
+
+stages:
+  - id: build
+    base: ghcr.io/vanilla-os/desktop:v3
+    addincludes: true
+    singlelayer: false
+    labels:
+      maintainer: Dil - Vanilla Noctalia v5 Labwc
+    args:
+      DEBIAN_FRONTEND: noninteractive
+
+    modules:
+      - name: prepare-noctalia-repo
+        type: shell
+        commands:
+          - apt-get update
+          - apt-get install -y curl ca-certificates gnupg
+          - curl -fsSL https://pkg.noctalia.dev/deb/nickh-archive-keyring.deb -o /tmp/nickh-archive-keyring.deb
+          - dpkg -i /tmp/nickh-archive-keyring.deb
+          - rm -f /tmp/nickh-archive-keyring.deb
+          - curl -fsSL https://pkg.noctalia.dev/deb/noctalia-unstable.sources -o /etc/apt/sources.list.d/noctalia-unstable.sources
+          - apt-get update
+
+      - name: install-labwc-noctalia
+        type: apt
+        sources:
+          - packages:
+              - labwc
+              - noctalia
+              - thunar
+              - foot
+              - xdg-desktop-portal-wlr
+
+      - name: set-image-name-abroot
+        type: includes
+        includes:
+          - modules/80-set-image-abroot-config.yml
+
+      - name: cleanup
+        type: shell
+        commands:
+          - apt-get clean
+          - rm -rf /var/lib/apt/lists/*

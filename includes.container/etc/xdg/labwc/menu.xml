@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openbox_menu>
+  <menu id="root-menu" label="Desktop">
+    <item label="Files (Thunar)">
+      <action name="Execute" command="thunar" />
+    </item>
+    <item label="Terminal (Foot)">
+      <action name="Execute" command="foot" />
+    </item>
+    <separator />
+    <menu id="rooms-menu" label="Material Rooms">
+      <item label="Room 1 — Main / Campus">
+        <action name="GoToDesktop" to="1" />
+      </item>
+      <item label="Room 2 — JSON Room">
+        <action name="GoToDesktop" to="2" />
+      </item>
+      <item label="Room 3 — Rust Room">
+        <action name="GoToDesktop" to="3" />
+      </item>
+      <item label="Room 4 — Studio / Audio">
+        <action name="GoToDesktop" to="4" />
+      </item>
+    </menu>
+    <separator />
+    <item label="Reload Labwc Config">
+      <action name="Reconfigure" />
+    </item>
+    <item label="Log Out">
+      <action name="Exit" />
+    </item>
+  </menu>
+</openbox_menu>
