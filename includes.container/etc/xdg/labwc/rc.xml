@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<labwc_config>
+  <core>
+    <gap>8</gap>
+  </core>
+
+  <desktops number="4">
+    <popupTime>1000</popupTime>
+    <names>
+      <name>Room 1 — Main</name>
+      <name>Room 2 — JSON</name>
+      <name>Room 3 — Rust</name>
+      <name>Room 4 — Sandbox</name>
+    </names>
+  </desktops>
+
+  <windowSwitcher preview="no" outlines="yes">
+    <osd style="thumbnail" />
+  </windowSwitcher>
+
+  <keyboard>
+    <default />
+
+    <!-- Noctalia IPC -->
+    <keybind key="W-space">
+      <action name="Execute" command="noctalia msg panel-toggle launcher" />
+    </keybind>
+    <keybind key="W-s">
+      <action name="Execute" command="noctalia msg panel-toggle control-center" />
+    </keybind>
+    <keybind key="W-comma">
+      <action name="Execute" command="noctalia msg settings-toggle" />
+    </keybind>
+    <keybind key="W-v">
+      <action name="Execute" command="noctalia msg panel-toggle clipboard" />
+    </keybind>
+    <keybind key="W-l">
+      <action name="Execute" command="noctalia msg session lock" />
+    </keybind>
+
+    <!-- Core desktop apps -->
+    <keybind key="W-Return">
+      <action name="Execute" command="foot" />
+    </keybind>
+    <keybind key="W-e">
+      <action name="Execute" command="thunar" />
+    </keybind>
+    <keybind key="W-b">
+      <action name="Execute" command="firefox-esr" />
+    </keybind>
+    <keybind key="W-d">
+      <action name="Execute" command="wdisplays" />
+    </keybind>
+
+    <!-- Material Rooms (workspaces 1-4) -->
+    <keybind key="W-1">
+      <action name="GoToDesktop" to="1" />
+    </keybind>
+    <keybind key="W-2">
+      <action name="GoToDesktop" to="2" />
+    </keybind>
+    <keybind key="W-3">
+      <action name="GoToDesktop" to="3" />
+    </keybind>
+    <keybind key="W-4">
+      <action name="GoToDesktop" to="4" />
+    </keybind>
+    <keybind key="W-S-1">
+      <action name="SendToDesktop" to="1" />
+    </keybind>
+    <keybind key="W-S-2">
+      <action name="SendToDesktop" to="2" />
+    </keybind>
+    <keybind key="W-S-3">
+      <action name="SendToDesktop" to="3" />
+    </keybind>
+    <keybind key="W-S-4">
+      <action name="SendToDesktop" to="4" />
+    </keybind>
+
+    <!-- Media and brightness keys -->
+    <keybind key="XF86AudioRaiseVolume">
+      <action name="Execute" command="noctalia msg volume-up" />
+    </keybind>
+    <keybind key="XF86AudioLowerVolume">
+      <action name="Execute" command="noctalia msg volume-down" />
+    </keybind>
+    <keybind key="XF86AudioMute">
+      <action name="Execute" command="noctalia msg volume-mute" />
+    </keybind>
+    <keybind key="XF86AudioMicMute">
+      <action name="Execute" command="noctalia msg mic-mute" />
+    </keybind>
+    <keybind key="XF86MonBrightnessUp">
+      <action name="Execute" command="noctalia msg brightness-up" />
+    </keybind>
+    <keybind key="XF86MonBrightnessDown">
+      <action name="Execute" command="noctalia msg brightness-down" />
+    </keybind>
+  </keyboard>
+</labwc_config>

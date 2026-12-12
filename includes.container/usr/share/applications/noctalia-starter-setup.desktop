@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Starter Setup (Stores & AppImages)
+Comment=Set up Flathub stores, Gear Lever for AppImages, Apx GUI, and optional tools
+Exec=foot -e /usr/bin/noctalia-starter-setup
+Icon=system-software-install
+Categories=System;Settings;
+Terminal=false
