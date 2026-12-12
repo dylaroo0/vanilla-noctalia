@@ -1,0 +1,85 @@
+#!/bin/bash
+set -euo pipefail
+
+ask_yes_default() {
+  local prompt="$1"
+  local reply
+  read -rp "$prompt [Y/n]: " reply || true
+  [[ -z "$reply" || "$reply" =~ ^[Yy]$ ]]
+}
+
+ask_no_default() {
+  local prompt="$1"
+  local reply
+  read -rp "$prompt [y/N]: " reply || true
+  [[ "$reply" =~ ^[Yy]$ ]]
+}
+
+echo "=================================================="
+echo "  Vanilla Noctalia Starter Setup"
+echo "=================================================="
+echo ""
+
+mkdir -p "$HOME/AppImages" "$HOME/Projects" "$HOME/Vault" "$HOME/.config/kanshi" "$HOME/.local/bin"
+
+echo "[1/4] Setting up Flathub (user remote)..."
+flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+
+if command -v vso >/dev/null 2>&1; then
+  if ask_yes_default "Initialize Vanilla OS native Debian subsystem (vso)?"; then
+    vso native init || echo "Note: VSO native subsystem already initialized or skipped."
+  fi
+fi
+
+echo ""
+echo "[2/4] App Stores & AppImage Organizer:"
+echo "  - Bazaar (fast Flathub store)"
+echo "  - Gear Lever (organizes ~/AppImages into launcher)"
+echo "  - Warehouse (manage Flatpaks & remotes)"
+echo "  - Flatseal (edit app permissions)"
+echo "  - Apx GUI (Arch / Fedora / Debian / Ubuntu stores)"
+if ask_yes_default "Install App Stores & AppImage tools?"; then
+  flatpak install --user -y flathub \
+    io.github.kolunmi.Bazaar \
+    it.mijorus.gearlever \
+    io.github.flattool.Warehouse \
+    com.github.tchx84.Flatseal \
+    org.vanillaos.ApxGUI
+fi
+
+echo ""
+echo "[3/4] Optional Knowledge & AI Pack:"
+echo "  - Obsidian (Markdown vault)"
+echo "  - Fabric CLI (Daniel Miessler's AI patterns)"
+if ask_no_default "Install Obsidian + Fabric CLI?"; then
+  flatpak install --user -y flathub md.obsidian.Obsidian
+  curl -fsSL https://raw.githubusercontent.com/danielmiessler/fabric/main/scripts/installer/install.sh \
+    | INSTALL_DIR="$HOME/.local/bin" bash
+  if [ -f "$HOME/.bashrc" ] && ! grep -q 'HOME/.local/bin' "$HOME/.bashrc"; then
+    echo 'export PATH="$HOME/.local/bin:$PATH"' >> "$HOME/.bashrc"
+  elif [ ! -f "$HOME/.bashrc" ]; then
+    echo 'export PATH="$HOME/.local/bin:$PATH"' > "$HOME/.bashrc"
+  fi
+fi
+
+echo ""
+echo "[4/4] Optional Code Editor:"
+if ask_no_default "Install VS Code (Flatpak)?"; then
+  flatpak install --user -y flathub com.visualstudio.code
+fi
+
+echo ""
+echo "=================================================="
+echo "  Quick Cheat Sheet"
+echo "=================================================="
+echo "  Super + Space  -> App Launcher"
+echo "  Super + D      -> Displays (move monitors)"
+echo "  Super + B      -> Firefox ESR"
+echo "  Super + E      -> Files (Thunar)"
+echo "  Super + Enter  -> Terminal (Foot)"
+echo "  AppImages      -> Put in ~/AppImages or use Gear Lever"
+echo "  Drive Salvage  -> Disks (menu) or ddrescue / testdisk"
+echo "  Fabric Setup   -> Run: fabric --setup"
+echo "=================================================="
+echo ""
+read -rp "Press Enter to close..." || true

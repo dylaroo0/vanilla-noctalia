@@ -34,11 +34,49 @@ stages:
         type: apt
         sources:
           - packages:
+              # Core desktop & file manager
               - labwc
               - noctalia
               - thunar
+              - thunar-archive-plugin
+              - xarchiver
+              - gvfs-backends
               - foot
+              - mousepad
+              # Displays / multi-monitor
+              - wdisplays
+              - kanshi
+              - wlr-randr
+              # Internet & networking
+              - firefox-esr
+              - network-manager-applet
+              - nm-connection-editor
+              # Portals, screenshots, clipboard & hardware/theme controls
               - xdg-desktop-portal-wlr
+              - xdg-desktop-portal-gtk
+              - grim
+              - slurp
+              - wl-clipboard
+              - pavucontrol
+              - blueman
+              - nwg-look
+              - qt6ct
+              # Drive salvage & filesystem utilities
+              - gddrescue
+              - testdisk
+              - ntfs-3g
+              - exfatprogs
+              # Minimal CLI/git plumbing
+              - git
+              - jq
+              - python3-venv
+
+      - name: configure-flathub-and-session
+        type: shell
+        commands:
+          - mkdir -p /usr/share/flatpak/remotes.d
+          - curl -fsSL https://dl.flathub.org/repo/flathub.flatpakrepo -o /usr/share/flatpak/remotes.d/flathub.flatpakrepo
+          - chmod +x /usr/bin/noctalia-starter-setup /etc/xdg/labwc/autostart
 
       - name: set-image-name-abroot
         type: includes
@@ -52,3 +90,5 @@ stages:
           - apt-get autoremove -y
           - apt-get clean
           - lpkg --lock
+          - rsync -a /etc/ /sysconf/
+          - rm -f /sysconf/resolv.conf
