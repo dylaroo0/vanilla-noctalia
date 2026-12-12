@@ -22,6 +22,12 @@
     <default />
 
     <!-- Noctalia IPC -->
+    <keybind key="Super_L" onRelease="yes">
+      <action name="Execute" command="noctalia msg panel-toggle launcher" />
+    </keybind>
+    <keybind key="Super_R" onRelease="yes">
+      <action name="Execute" command="noctalia msg panel-toggle launcher" />
+    </keybind>
     <keybind key="W-space">
       <action name="Execute" command="noctalia msg panel-toggle launcher" />
     </keybind>
@@ -44,6 +50,9 @@
     </keybind>
     <keybind key="W-e">
       <action name="Execute" command="thunar" />
+    </keybind>
+    <keybind key="W-S-e">
+      <action name="Execute" command="luciole" />
     </keybind>
     <keybind key="W-b">
       <action name="Execute" command="firefox-esr" />
@@ -98,4 +107,15 @@
       <action name="Execute" command="noctalia msg brightness-down" />
     </keybind>
   </keyboard>
+
+  <mouse>
+    <default />
+    <context name="Root">
+      <mousebind button="Left" action="Press" />
+      <mousebind button="Middle" action="Press" />
+      <mousebind button="Right" action="Press">
+        <action name="ShowMenu" menu="root-menu" />
+      </mousebind>
+    </context>
+  </mouse>
 </labwc_config>

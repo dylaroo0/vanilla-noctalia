@@ -1,0 +1,32 @@
+#!/bin/bash
+set -euo pipefail
+
+mode="${1:-menu}"
+mkdir -p "$HOME/.config/labwc"
+
+case "$mode" in
+  menu)
+    src="/etc/xdg/labwc/menu.xml"
+    target="$HOME/.config/labwc/menu.xml"
+    ;;
+  rc|shortcuts)
+    src="/etc/xdg/labwc/rc.xml"
+    target="$HOME/.config/labwc/rc.xml"
+    ;;
+  *)
+    echo "Usage: edit-labwc-config [menu|rc]" >&2
+    exit 1
+    ;;
+esac
+
+if [ ! -f "$target" ]; then
+  cp "$src" "$target"
+fi
+
+if command -v mousepad >/dev/null 2>&1; then
+  mousepad "$target"
+else
+  foot -e "${EDITOR:-nano}" "$target"
+fi
+
+labwc --reconfigure 2>/dev/null || true

@@ -8,7 +8,7 @@ stages:
     addincludes: true
     singlelayer: false
     labels:
-      maintainer: Dil - Vanilla Noctalia v5 Labwc
+      maintainer: Dil - Vanilla Noctalia v5 (Umbriel + Labwc)
     args:
       DEBIAN_FRONTEND: noninteractive
     cleanup:
@@ -34,9 +34,11 @@ stages:
         type: apt
         sources:
           - packages:
-              # Core desktop & file manager
+              # Core desktop & file managers
+              - umbriel
               - labwc
               - noctalia
+              - luciole
               - thunar
               - thunar-archive-plugin
               - xarchiver
@@ -52,6 +54,7 @@ stages:
               - network-manager-applet
               - nm-connection-editor
               # Portals, screenshots, clipboard & hardware/theme controls
+              - xdg-desktop-portal-umbriel
               - xdg-desktop-portal-wlr
               - xdg-desktop-portal-gtk
               - grim
@@ -76,7 +79,8 @@ stages:
         commands:
           - mkdir -p /usr/share/flatpak/remotes.d
           - curl -fsSL https://dl.flathub.org/repo/flathub.flatpakrepo -o /usr/share/flatpak/remotes.d/flathub.flatpakrepo
-          - chmod +x /usr/bin/noctalia-starter-setup /etc/xdg/labwc/autostart
+          - chmod +x /usr/bin/noctalia-starter-setup /usr/bin/edit-labwc-config /usr/bin/edit-umbriel-config /etc/xdg/labwc/autostart
+          - umbriel config validate -c /etc/xdg/umbriel/config.toml
 
       - name: set-image-name-abroot
         type: includes
