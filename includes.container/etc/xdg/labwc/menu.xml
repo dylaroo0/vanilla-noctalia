@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <openbox_menu>
   <menu id="root-menu" label="Desktop">
-    <item label="App Launcher (Super+Space)">
+    <item label="App Launcher (Super / Super+Space)">
       <action name="Execute" command="noctalia msg panel-toggle launcher" />
     </item>
     <item label="Web Browser (Firefox ESR)">
@@ -9,6 +9,9 @@
     </item>
     <item label="Files (Thunar)">
       <action name="Execute" command="thunar" />
+    </item>
+    <item label="Files (Luciole)">
+      <action name="Execute" command="luciole" />
     </item>
     <item label="Terminal (Foot)">
       <action name="Execute" command="foot" />
@@ -64,6 +67,17 @@
       </item>
     </menu>
     <separator />
+    <menu id="customize-menu" label="Customize Desktop">
+      <item label="Edit This Menu (menu.xml)">
+        <action name="Execute" command="/usr/bin/edit-labwc-config menu" />
+      </item>
+      <item label="Edit Shortcuts &amp; Mouse (rc.xml)">
+        <action name="Execute" command="/usr/bin/edit-labwc-config rc" />
+      </item>
+      <item label="Edit Umbriel Config (config.toml)">
+        <action name="Execute" command="/usr/bin/edit-umbriel-config" />
+      </item>
+    </menu>
     <item label="Reload Labwc Config">
       <action name="Reconfigure" />
     </item>

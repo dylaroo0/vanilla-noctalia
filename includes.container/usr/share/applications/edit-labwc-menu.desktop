@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Edit Labwc Right-Click Menu
+Comment=Customize the Labwc desktop right-click menu
+Exec=/usr/bin/edit-labwc-config menu
+Icon=preferences-desktop
+Terminal=false
+Categories=Settings;System;

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Edit Umbriel Config
+Comment=Customize Umbriel rooms, shortcuts, and appearance (live reloads on save)
+Exec=/usr/bin/edit-umbriel-config
+Icon=preferences-desktop
+Terminal=false
+Categories=Settings;System;

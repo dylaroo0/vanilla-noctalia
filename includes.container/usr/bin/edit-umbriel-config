@@ -1,0 +1,15 @@
+#!/bin/bash
+set -euo pipefail
+
+mkdir -p "$HOME/.config/umbriel"
+target="$HOME/.config/umbriel/config.toml"
+
+if [ ! -f "$target" ]; then
+  cp /etc/xdg/umbriel/config.toml "$target"
+fi
+
+if command -v mousepad >/dev/null 2>&1; then
+  mousepad "$target"
+else
+  foot -e "${EDITOR:-nano}" "$target"
+fi
